@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模板計算器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator-container">
+        <h1>模板面積與成本計算器</h1>
+
+        <div class="form-group">
+            <label for="componentType">選擇結構元件：</label>
+            <select id="componentType">
+                <option value="wall">牆 (Wall)</option>
+                <option value="column-rect">矩形柱 (Rect Column)</option>
+                <option value="column-round">圓形柱 (Round Column)</option>
+                <option value="slab-edge">版 (Slab Edge)</option>
+                <option value="beam">梁 (Beam)</option>
+            </select>
+        </div>
+
+        <div id="wall-inputs" class="input-group active">
+            <div class="form-group">
+                <label for="wallLength">牆長 (m)：</label>
+                <input type="number" id="wallLength" placeholder="例如：5">
+            </div>
+            <div class="form-group">
+                <label for="wallHeight">牆高 (m)：</label>
+                <input type="number" id="wallHeight" placeholder="例如：3">
+            </div>
+        </div>
+
+        <div id="column-rect-inputs" class="input-group">
+            <div class="form-group">
+                <label for="colRectWidth">柱寬 (m)：</label>
+                <input type="number" id="colRectWidth" placeholder="例如：0.4">
+            </div>
+            <div class="form-group">
+                <label for="colRectDepth">柱深 (m)：</label>
+                <input type="number" id="colRectDepth" placeholder="例如：0.6">
+            </div>
+            <div class="form-group">
+                <label for="colRectHeight">柱高 (m)：</label>
+                <input type="number" id="colRectHeight" placeholder="例如：3">
+            </div>
+        </div>
+
+        <div id="column-round-inputs" class="input-group">
+            <div class="form-group">
+                <label for="colRoundDiameter">柱直徑 (m)：</label>
+                <input type="number" id="colRoundDiameter" placeholder="例如：0.5">
+            </div>
+            <div class="form-group">
+                <label for="colRoundHeight">柱高 (m)：</label>
+                <input type="number" id="colRoundHeight" placeholder="例如：3">
+            </div>
+        </div>
+        
+        <div id="slab-edge-inputs" class="input-group">
+            <div class="form-group">
+                <label for="slabLength">版長 (m)：</label>
+                <input type="number" id="slabLength" placeholder="例如：10">
+            </div>
+            <div class="form-group">
+                <label for="slabWidth">版寬 (m)：</label>
+                <input type="number" id="slabWidth" placeholder="例如：8">
+            </div>
+            <div class="form-group">
+                <label for="slabThickness">版厚 (m)：</label>
+                <input type="number" id="slabThickness" placeholder="例如：0.15">
+            </div>
+        </div>
+
+        <div id="beam-inputs" class="input-group">
+            <div class="form-group">
+                <label for="beamWidth">梁寬 (m)：</label>
+                <input type="number" id="beamWidth" placeholder="例如：0.4">
+            </div>
+            <div class="form-group">
+                <label for="beamDepth">梁深 (m)：</label>
+                <input type="number" id="beamDepth" placeholder="例如：0.6">
+            </div>
+            <div class="form-group">
+                <label for="beamLength">梁長 (m)：</label>
+                <input type="number" id="beamLength" placeholder="例如：5">
+            </div>
+            <p class="note">註：梁深應為版下淨深，或計算三側總面積。</p>
+        </div>
+
+        <fieldset>
+            <legend>成本估算</legend>
+            <div class="form-group">
+                <label for="materialCost">模板單價 ($/m²)</label>
+                <input type="number" id="materialCost" value="1000">
+            </div>
+            <div class="form-group">
+                <label for="laborCost">工資單價 ($/m²)</label>
+                <input type="number" id="laborCost" value="800">
+            </div>
+        </fieldset>
+
+        <button id="calculateBtn">計算</button>
+
+        <div id="result-container">
+            <h2>估算結果</h2>
+            <p>總模板面積：<span id="totalArea">0.00</span> m²</p>
+            <p>材料成本：$<span id="materialTotal">0</span></p>
+            <p>人工成本：$<span id="laborTotal">0</span></p>
+            <hr>
+            <p><strong>總估算成本：$<span id="grandTotal">0</span></strong></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
